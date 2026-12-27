@@ -1,0 +1,98 @@
+/* =====================================================================
+   Estilos das matérias-primas, receita e produção.
+   Complementa styles-estoque.css (que tem as classes "est-" da tela de Estoque).
+   ===================================================================== */
+
+.est-coluna {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.est-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.est-cabecalho-cartao {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.est-cabecalho-cartao h3 {
+  margin: 0;
+}
+
+/* ---- Receita ---- */
+
+.est-receita-linha {
+  display: grid;
+  grid-template-columns: 1fr 120px auto;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.est-receita-linha select,
+.est-receita-linha input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--borda-forte);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  box-sizing: border-box;
+}
+
+.est-receita-quantidade {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.est-receita-unidade {
+  font-size: 0.8rem;
+  color: var(--texto-suave);
+  min-width: 20px;
+}
+
+/* ---- Produção ---- */
+
+.est-producao-lista {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.est-producao-lista li {
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.est-producao-ok { background: #e6f4ea; color: #1e6b3a; }
+.est-producao-falta { background: #fde8e6; color: #a3261d; }
+
+/* Cartões de sabonete agora têm 4 botões: a linha quebra dentro do cartão, sem vazar. */
+.produto-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.produto-acoes button {
+  white-space: nowrap;
+}
+
+.est-aviso-neutro {
+  background: var(--nevoa);
+  color: var(--tinta-forte);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}

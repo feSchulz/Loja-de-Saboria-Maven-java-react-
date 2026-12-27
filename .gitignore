@@ -1,0 +1,20 @@
+# Maven / Java
+target/
+*.log
+*.err.log
+
+# Node / React
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Tomcat embutido usado no desenvolvimento (SubirTomcat)
+tomcat-local/
+
+# Variáveis de ambiente locais
+.env
+.env.local

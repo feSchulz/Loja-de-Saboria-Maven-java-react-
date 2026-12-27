@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Configuração do Tomcat para ESTA aplicação (fica dentro do WAR, em META-INF).
+
+  Define o DataSource "jdbc/LojaSaboaria": o pool de conexões com o SQL Server.
+  O código Java pega esse recurso pelo nome JNDI (java:comp/env/jdbc/LojaSaboaria).
+
+  ATENÇÃO: a senha está aqui em texto puro, igual ao application.yaml do projeto Java.
+  Para produção, troque por uma variável de ambiente ou por um arquivo fora do projeto.
+-->
+<Context>
+    <Resource name="jdbc/LojaSaboaria"
+              auth="Container"
+              type="javax.sql.DataSource"
+              factory="org.apache.tomcat.jdbc.pool.DataSourceFactory"
+              driverClassName="com.microsoft.sqlserver.jdbc.SQLServerDriver"
+              url="jdbc:sqlserver://localhost:1433;databaseName=loja_saboaria;encrypt=true;trustServerCertificate=true"
+              username="sa"
+              password="123"
+              maxActive="10"
+              maxIdle="5"
+              maxWait="10000"
+              testOnBorrow="true"
+              validationQuery="SELECT 1"/>
+</Context>

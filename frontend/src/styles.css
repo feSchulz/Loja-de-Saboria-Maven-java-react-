@@ -1,0 +1,820 @@
+/* ==========================================================================
+   LOJA DE SABOARIA — estilos
+   Organizado assim: base -> layout -> botões -> formulários -> tabela ->
+   badges -> cards -> modal -> notificações. Cores em variáveis (ver :root).
+
+   Identidade visual:
+   - cores de ervas e glicerina: tinta de folha (verde-escuro) sobre névoa de sálvia;
+     a lavanda aparece só na vitrine (Catálogo) e no foco do teclado.
+   - Young Serif (serifa macia, lembra sabão carimbado) nos títulos, marca e preços;
+     Instrument Sans no resto da interface.
+   ========================================================================== */
+
+:root {
+  /* Cores base */
+  --tinta: #1f3b32;         /* folha escura: texto forte, botões principais */
+  --tinta-forte: #142a23;   /* hover dos botões principais */
+  --tinta-clara: #4f7a68;   /* barras de nível */
+  --fundo: #eef2ec;         /* névoa de sálvia: fundo da página */
+  --branco: #ffffff;
+  --nevoa: #e3ebe5;         /* preenchimento suave (botão suave, hover) */
+  --linha: #e7ece5;         /* divisórias internas */
+  --borda: #d6ded5;
+  --borda-forte: #bcc8bf;   /* borda dos campos */
+  --texto: #1c2a24;
+  --texto-suave: #56685f;
+  --lavanda: #6b5aa6;       /* acento da vitrine */
+  --lavanda-clara: #ece8f6;
+
+  /* Cores de estado */
+  --verde: #2e7d4f;
+  --vermelho: #b3261e;
+  --amarelo: #9a6a00;
+  --azul: #2a6fb0;
+
+  /* Tipografia */
+  --fonte-titulo: 'Young Serif', Georgia, serif;
+  --fonte-texto: 'Instrument Sans', system-ui, 'Segoe UI', sans-serif;
+
+  /* Forma: containers mais arredondados que controles */
+  --sombra: 0 18px 40px -18px rgba(20, 42, 35, .35);
+  --raio: 10px;
+  --raio-grande: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 15px;
+  line-height: 1.5;
+  background: var(--fundo);
+  color: var(--texto);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Escala de tipos: 15 / 17 / 22 / 30 px aprox. */
+h2 { margin: 0; font-family: var(--fonte-titulo); font-weight: 400; font-size: 2rem; line-height: 1.15; color: var(--tinta); }
+h3 { margin: 0 0 .75rem; font-size: 1.1rem; font-weight: 600; color: var(--tinta); }
+h4 { margin: 1.25rem 0 .5rem; font-size: .95rem; color: var(--tinta); }
+
+/* ---------- Layout ---------- */
+
+.cabecalho {
+  background: color-mix(in srgb, var(--fundo) 88%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--borda);
+  padding: .75rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: .5rem 1.75rem;
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+/* A marca imita o carimbo oval prensado num sabonete. */
+.marca {
+  font-family: var(--fonte-titulo);
+  font-size: 1.15rem;
+  color: var(--tinta);
+  border: 2px solid var(--tinta);
+  border-radius: 50%;
+  padding: .3rem 1.1rem .35rem;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* Dois grupos: a vitrine (para o cliente) e a gestão (para a loja). */
+.cabecalho nav { display: flex; align-items: center; gap: .25rem; flex-wrap: wrap; }
+.nav-divisor { width: 1px; height: 1.4rem; background: var(--borda-forte); margin: 0 .6rem; }
+
+main { padding: 2rem 2rem 3rem; max-width: 1200px; margin: 0 auto; }
+
+.cabecalho-pagina {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.barra-filtros {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.duas-colunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.painel {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  padding: 1.25rem 1.4rem;
+}
+
+/* ---------- Botões ---------- */
+
+button {
+  font: inherit;
+  cursor: pointer;
+  font-weight: 500;
+  border-radius: var(--raio);
+  padding: .5rem .95rem;
+  border: 1px solid var(--borda-forte);
+  background: var(--branco);
+  color: var(--texto);
+  transition: background .15s, transform .05s;
+}
+button:hover:not(:disabled) { background: var(--nevoa); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--lavanda); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.btn-primario {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--branco);
+  font-weight: 600;
+}
+.btn-primario:hover:not(:disabled) { background: var(--tinta-forte); }
+
+.btn-primario-suave {
+  background: var(--nevoa);
+  border-color: var(--borda-forte);
+  color: var(--tinta);
+}
+
+.btn-secundario { background: var(--branco); }
+
+.btn-perigo {
+  background: var(--vermelho);
+  border-color: var(--vermelho);
+  color: var(--branco);
+  font-weight: 600;
+}
+.btn-perigo:hover:not(:disabled) { background: #8f1d17; }
+
+.btn-perigo-suave {
+  background: transparent;
+  border-color: transparent;
+  color: var(--vermelho);
+}
+.btn-perigo-suave:hover:not(:disabled) { background: #fbe5e3; }
+
+.btn-icone {
+  border: none;
+  background: transparent;
+  padding: .25rem .5rem;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: inherit;
+}
+.btn-icone:hover { background: rgba(0, 0, 0, .06); }
+
+/* ---------- Abas do menu ---------- */
+
+/* Abas em texto; a ativa ganha um traço embaixo, como um sublinhado à mão. */
+.aba {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: .45rem .7rem;
+  color: var(--texto-suave);
+  box-shadow: inset 0 -2px 0 transparent;
+}
+.aba:hover:not(:disabled) { background: transparent; color: var(--tinta); }
+.aba.ativa { color: var(--tinta); font-weight: 600; box-shadow: inset 0 -2px 0 var(--tinta); }
+.aba.ativa:hover:not(:disabled) { background: transparent; }
+
+/* ---------- Formulários ---------- */
+
+input, select, textarea {
+  font: inherit;
+  padding: .5rem .6rem;
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio);
+  background: var(--branco);
+  color: var(--texto);
+  width: 100%;
+}
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--lavanda);
+  outline-offset: 1px;
+  border-color: var(--lavanda);
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font-size: .85rem;
+  color: var(--texto-suave);
+}
+label.checkbox {
+  flex-direction: row;
+  align-items: center;
+  gap: .5rem;
+  color: var(--texto);
+  width: auto;
+}
+label.checkbox input { width: auto; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .9rem 1rem;
+}
+.form-grid .ocupa-2 { grid-column: 1 / -1; }
+
+.campo-bloco { margin-bottom: 1rem; }
+.campo-observacao { margin: .25rem 0 .75rem; }
+
+.linha-receita {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: .5rem;
+  margin-bottom: .5rem;
+  align-items: center;
+}
+
+/* ---------- Mensagens ---------- */
+
+.aviso-erro {
+  background: #fbe5e3;
+  color: var(--vermelho);
+  border-radius: 8px;
+  padding: .55rem .75rem;
+  margin: .6rem 0;
+  font-size: .9rem;
+}
+.aviso-alerta {
+  margin: .25rem 0 0;
+  color: var(--vermelho);
+  font-size: .9rem;
+}
+.texto-suave { color: var(--texto-suave); font-size: .9rem; }
+.vazio { text-align: center; color: var(--texto-suave); padding: 1.5rem; }
+
+/* ---------- Tabela ---------- */
+
+.tabela-container {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  overflow-x: auto;
+}
+table { width: 100%; border-collapse: collapse; }
+th, td {
+  text-align: left;
+  padding: .65rem .8rem;
+  border-bottom: 1px solid var(--linha);
+  vertical-align: middle;
+}
+th {
+  background: var(--nevoa);
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+tbody tr:hover { background: var(--fundo); }
+tbody tr:last-child td { border-bottom: none; }
+.numero { text-align: right; white-space: nowrap; }
+.coluna-acao { text-align: right; white-space: nowrap; }
+.linha-atrasada { background: #fff4f2; }
+.linha-alerta { background: #fff8e6; }
+
+.paginacao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* ---------- Badges (status) ---------- */
+
+.badge {
+  display: inline-block;
+  padding: .15rem .6rem;
+  border-radius: 999px;
+  font-size: .78rem;
+  font-weight: 600;
+  background: #eee;
+  margin-left: .4rem;
+  white-space: nowrap;
+}
+.badge-PENDENTE { background: #fdf0c7; color: #7a5600; }
+.badge-EM_PRODUCAO { background: #d9e9fb; color: #1f4f80; }
+.badge-PRONTO { background: #d6f2dc; color: #1e5e35; }
+.badge-ENTREGUE { background: #c6ecd0; color: #17532d; }
+.badge-CANCELADO { background: #f9d6d3; color: #8a1c15; }
+.badge-atrasado { background: #b3261e; color: #fff; }
+
+/* ---------- Cards do painel ---------- */
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+.card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+.card span { color: var(--texto-suave); font-size: .85rem; }
+.card strong { font-size: 1.6rem; }
+.card-destaque { border-color: var(--verde); }
+.card-destaque strong { color: var(--verde); }
+.card-alerta { border-color: var(--vermelho); }
+.card-alerta strong { color: var(--vermelho); }
+
+.lista-status, .lista-alertas { list-style: none; padding: 0; margin: 0; }
+.lista-status li, .lista-alertas li {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .4rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.lista-status li:last-child, .lista-alertas li:last-child { border-bottom: none; }
+.lista-alertas li { color: var(--vermelho); }
+
+/* ---------- Modal ---------- */
+
+.modal-fundo {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 42, 35, .45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 5vh 1rem;
+  z-index: 100;
+  animation: aparecer .15s ease-out;
+  overflow-y: auto;
+}
+.modal {
+  background: var(--branco);
+  border-radius: var(--raio-grande);
+  box-shadow: var(--sombra);
+  width: 100%;
+  max-width: 560px;
+  animation: subir .18s ease-out;
+}
+.modal-sm { max-width: 420px; }
+.modal-md { max-width: 560px; }
+.modal-lg { max-width: 760px; }
+
+.modal-cabecalho {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+.modal-cabecalho h3 { margin: 0; font-size: 1.15rem; }
+.modal-corpo { padding: 1.25rem; }
+
+.modal-acoes {
+  display: flex;
+  gap: .6rem;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.modal-rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--borda);
+}
+.modal-rodape .modal-acoes { margin-top: 0; }
+.modal-rodape-esquerda { margin-top: 1.25rem; }
+.total-previa { font-size: .95rem; }
+
+.detalhes-topo { display: flex; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.detalhes-grid {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: .4rem .75rem;
+  margin: 0;
+  font-size: .92rem;
+}
+.detalhes-grid dt { color: var(--texto-suave); }
+.detalhes-grid dd { margin: 0; }
+
+.historico { list-style: none; padding: 0; margin: 0; font-size: .9rem; }
+.historico li {
+  padding: .45rem 0;
+  border-bottom: 1px dashed var(--borda);
+}
+.historico-data { color: var(--texto-suave); font-size: .82rem; margin-right: .35rem; }
+
+/* ---------- Notificações (toasts) ---------- */
+
+.toasts {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  z-index: 200;
+  max-width: 380px;
+}
+.toast {
+  text-align: left;
+  border: none;
+  color: var(--branco);
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  box-shadow: var(--sombra);
+  animation: subir .18s ease-out;
+}
+.toast-sucesso { background: var(--verde); }
+.toast-erro { background: var(--vermelho); }
+.toast:hover { filter: brightness(1.05); background-color: inherit; }
+
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes subir { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Cabeçalho de página ---------- */
+
+.subtitulo {
+  margin: .25rem 0 0;
+  color: var(--texto-suave);
+  font-size: .9rem;
+}
+
+/* ---------- Painel: indicadores (KPIs) ---------- */
+
+/* Uma faixa só, dividida por linhas finas (o fundo da grade aparece no "gap" de 1px).
+   Funciona também quando os indicadores quebram de linha em telas menores. */
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--borda);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  overflow: hidden;
+}
+.kpi {
+  background: var(--branco);
+  padding: 1.1rem 1.35rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .15rem;
+}
+.kpi-corpo { display: contents; }
+.kpi-titulo { font-size: .88rem; color: var(--texto-suave); }
+.kpi strong {
+  order: -1; /* o número em cima, o nome embaixo (no JSX o nome vem antes) */
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--tinta);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-verde strong { color: var(--verde); }
+.kpi-vermelho strong { color: var(--vermelho); }
+
+/* ---------- Barras de progresso (status e estoque) ---------- */
+
+.barras { list-style: none; padding: 0; margin: 0; display: grid; gap: .8rem; }
+.barra-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  font-size: .9rem;
+  margin-bottom: .3rem;
+}
+.barra {
+  height: 8px;
+  background: var(--linha);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.barra-preenchimento {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tinta-clara);
+  transition: width .4s ease;
+}
+.barra-alerta .barra-preenchimento { background: var(--vermelho); }
+.barra-preenchimento.status-PENDENTE { background: #e0a800; }
+.barra-preenchimento.status-EM_PRODUCAO { background: var(--azul); }
+.barra-preenchimento.status-PRONTO { background: var(--verde); }
+.barra-preenchimento.status-ENTREGUE { background: #17532d; }
+.barra-preenchimento.status-CANCELADO { background: var(--vermelho); }
+.barra-mini { width: 110px; margin: .3rem 0 0 auto; }
+
+/* ---------- Lista de próximas entregas ---------- */
+
+.lista-entregas { list-style: none; padding: 0; margin: 0; }
+.lista-entregas li {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .6rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.lista-entregas li:last-child { border-bottom: none; }
+.entrega-direita {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .3rem;
+  font-size: .85rem;
+  color: var(--texto-suave);
+  white-space: nowrap;
+}
+.entrega-direita .badge { margin-left: 0; }
+.vazio-pequeno { color: var(--texto-suave); font-size: .9rem; margin: .25rem 0; }
+
+/* ---------- Produtos em cartões ---------- */
+
+.grade-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+.produto-card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  padding: 1.1rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+}
+.produto-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
+.produto-topo h3 { margin: 0; font-size: 1.1rem; }
+.produto-card p { margin: 0; }
+.preco { font-family: var(--fonte-titulo); color: var(--tinta); font-size: 1.2rem; white-space: nowrap; }
+.rotulo-secao {
+  margin-bottom: .35rem;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+.chips { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.chips li {
+  background: var(--nevoa);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  padding: .2rem .6rem;
+  font-size: .82rem;
+}
+.produto-acoes {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: .4rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--linha);
+}
+.vazio-cartao {
+  grid-column: 1 / -1;
+  background: var(--branco);
+  border: 1px dashed var(--borda-forte);
+  border-radius: var(--raio-grande);
+  text-align: center;
+  padding: 2rem;
+  color: var(--texto-suave);
+}
+.vazio-cartao button { margin-top: .75rem; }
+
+/* ---------- Pedidos: chips de status, busca e cartões ---------- */
+
+.chips-filtro { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.chip {
+  border-radius: 999px;
+  padding: .35rem .8rem;
+  font-size: .88rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+}
+.chip-contagem {
+  min-width: 1.5rem;
+  padding: 0 .4rem;
+  border-radius: 999px;
+  background: var(--linha);
+  font-size: .78rem;
+  text-align: center;
+}
+.chip.ativo { background: var(--tinta); border-color: var(--tinta); color: var(--branco); font-weight: 600; }
+.chip.ativo:hover:not(:disabled) { background: var(--tinta-forte); color: var(--branco); }
+.chip.ativo .chip-contagem { background: rgba(255, 255, 255, .22); }
+
+.barra-ferramentas {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+.busca { max-width: 340px; }
+.toggle {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .8rem;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--texto);
+  font-size: .88rem;
+  cursor: pointer;
+}
+.toggle input { width: auto; }
+
+.grade-pedidos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+.pedido-card {
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--borda);
+  border-radius: var(--raio-grande);
+  padding: 1rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+}
+.pedido-card.st-PENDENTE { border-left-color: #e0a800; }
+.pedido-card.st-EM_PRODUCAO { border-left-color: var(--azul); }
+.pedido-card.st-PRONTO { border-left-color: var(--verde); }
+.pedido-card.st-ENTREGUE { border-left-color: #17532d; }
+.pedido-card.st-CANCELADO { border-left-color: #8a1c15; opacity: .8; }
+.pedido-card.atrasado { border-left-color: var(--vermelho); background: #fffaf9; }
+
+.pedido-topo { display: flex; justify-content: space-between; align-items: flex-start; gap: .5rem; }
+.pedido-topo h3 { margin: 0; font-size: 1.02rem; }
+.pedido-topo .badge { margin-left: 0; }
+.pedido-id { color: var(--texto-suave); font-size: .8rem; }
+.pedido-bolo { font-size: .95rem; }
+.pedido-prazo { font-size: .85rem; color: var(--texto-suave); }
+.pedido-prazo.vermelho { color: var(--vermelho); font-weight: 600; }
+.pedido-rodape {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding-top: .6rem;
+  border-top: 1px solid var(--linha);
+}
+.pedido-total { font-family: var(--fonte-titulo); font-size: 1.2rem; color: var(--tinta); }
+
+/* ---------- Entregas (agenda por dia) ---------- */
+
+.grupo-entregas { margin-bottom: 1.25rem; }
+.grupo-entregas h3 { display: flex; align-items: center; gap: .5rem; margin-bottom: .6rem; }
+.titulo-atrasado { color: var(--vermelho); }
+.linhas-entrega {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: var(--branco);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-grande);
+  overflow: hidden;
+}
+.linhas-entrega li {
+  display: grid;
+  grid-template-columns: 90px 1fr auto auto;
+  gap: 1rem;
+  align-items: center;
+  padding: .75rem 1rem;
+  border-bottom: 1px solid var(--linha);
+}
+.linhas-entrega li:last-child { border-bottom: none; }
+.linhas-entrega li.atrasada { background: #fff4f2; }
+.entrega-hora { display: flex; flex-direction: column; }
+.entrega-hora span { font-size: .8rem; color: var(--texto-suave); text-transform: capitalize; }
+.entrega-info { display: flex; flex-direction: column; min-width: 0; }
+.entrega-info span { font-size: .88rem; }
+
+/* ---------- Telas pequenas ---------- */
+
+/* 4 indicadores: 4 colunas, ou 2 x 2 em telas menores (nunca sobra célula vazia). */
+@media (max-width: 760px) {
+  .kpis, .est-kpis { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  main { padding: 1.25rem 1rem 2rem; }
+  /* No celular o menu fica numa linha só e rola para o lado. */
+  .cabecalho { padding: .6rem 1rem 0; gap: .4rem; }
+  .cabecalho nav { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .aba { white-space: nowrap; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-grid .ocupa-2 { grid-column: auto; }
+  .linha-receita { grid-template-columns: 1fr 1fr auto; }
+  .detalhes-grid { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   LOJA DE SABONERIA: status dos pedidos, formulários e detalhes
+   ===================================================================== */
+
+/* Etiquetas de status (mesma base de .badge, com a cor de cada status) */
+.badge-ABERTO { background: #fff4d6; color: #8a6100; }
+.badge-PAGO { background: #e3ecfb; color: #1f4f8a; }
+.badge-ENVIADO { background: var(--lavanda-clara); color: var(--lavanda); }
+.badge-ENTREGUE { background: #e3f3e8; color: var(--verde); }
+.badge-CANCELADO { background: #fbe5e3; color: var(--vermelho); }
+
+/* Borda lateral dos cartões de pedido, por status */
+.pedido-card.st-ABERTO { border-left-color: #e0a800; }
+.pedido-card.st-PAGO { border-left-color: #2a6fb0; }
+.pedido-card.st-ENVIADO { border-left-color: var(--lavanda); }
+.pedido-card.st-ENTREGUE { border-left-color: #2e7d4f; }
+.pedido-card.st-CANCELADO { border-left-color: #b3261e; opacity: .75; }
+
+/* Barras de status do painel */
+.barra-preenchimento.status-ABERTO { background: #e0a800; }
+.barra-preenchimento.status-PAGO { background: #2a6fb0; }
+.barra-preenchimento.status-ENVIADO { background: var(--lavanda); }
+.barra-preenchimento.status-ENTREGUE { background: #2e7d4f; }
+.barra-preenchimento.status-CANCELADO { background: #b3261e; }
+
+/* Essência do sabonete (etiqueta verde-lavanda) */
+.chip-essencia {
+  background: #eef4e8;
+  border: 1px solid #cfe0c2;
+  border-radius: 999px;
+  padding: .2rem .65rem;
+  font-size: .82rem;
+  color: #3e6b2a;
+}
+
+/* Formulários dos modais */
+.grade-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: .85rem;
+  margin-bottom: .85rem;
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font-size: .88rem;
+  color: var(--texto);
+  margin-bottom: .85rem;
+}
+.linha-item {
+  display: grid;
+  grid-template-columns: 1fr 96px auto;
+  gap: .5rem;
+  align-items: center;
+  margin-bottom: .5rem;
+}
+.linha-item input { width: 100%; }
+.resumo-total { text-align: right; margin: .75rem 0 0; font-size: 1rem; }
+
+/* Detalhe do pedido */
+.detalhe-topo { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .75rem; }
+.lista-dados { display: grid; grid-template-columns: max-content 1fr; gap: .3rem .9rem; margin: 0; font-size: .92rem; }
+.lista-dados dt { color: var(--texto-suave); }
+.lista-dados dd { margin: 0; }
+.lista-itens { list-style: none; padding: 0; margin: 0; }
+.lista-itens li {
+  display: flex;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .55rem 0;
+  border-bottom: 1px solid var(--linha);
+}
+.lista-itens li:last-child { border-bottom: none; }
+.total-pedido { text-align: right; margin: .6rem 0 0; font-size: 1.05rem; }
+.acoes-status { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vazio-pequeno { color: var(--texto-suave); font-size: .9rem; margin: .25rem 0; }
